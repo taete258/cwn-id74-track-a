@@ -1,0 +1,15 @@
+{
+  "tag": "hw-74a-6q9pct",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 1413258244,
+  "epochs": 50,
+  "batch_size": 16,
+  "learning_rate": 0.01,
+  "image_size": 640,
+  "gpus": 1,
+  "conf_threshold": 0.2,
+  "selected_checkpoint": "weights/best.pt",
+  "best_epoch": 49,
+  "train_seconds": 833.79
+}

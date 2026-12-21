@@ -185,7 +185,8 @@ def _download_roboflow_dataset(dataset_dir: Path) -> None:
     rf = Roboflow(api_key=api_key)
     project = rf.workspace(ROBOFLOW_WORKSPACE).project(ROBOFLOW_PROJECT)
     version = project.version(ROBOFLOW_VERSION)
-    version.download("yolov11", location=str(dataset_dir))
+    # roboflow silently skips the download when location already exists (we mkdir it above)
+    version.download("yolov11", location=str(dataset_dir), overwrite=True)
 
 
 def _write_train_only_yaml(dataset_dir: Path, train_images: Path, val_images: Path, class_names: list[str]) -> None:

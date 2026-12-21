@@ -73,10 +73,13 @@ export async function uploadWithRetry(localPath, filename, {
   const remoteFinal = `${remoteDir.replace(/\/$/, '')}/${filename}`;
   const scpArgs = ['-P', String(sshPort), '-o', 'StrictHostKeyChecking=accept-new', localPath, `${scpTarget}:${remoteTmp}`];
   const sshArgs = ['-p', String(sshPort), '-o', 'StrictHostKeyChecking=accept-new', scpTarget, `mkdir -p ${remoteDir} && mv -f ${remoteTmp} ${remoteFinal}`];
+  // scp to .tmp_ fails if the folder does not exist yet (first frame), so create it before uploading
+  const mkdirArgs = ['-p', String(sshPort), '-o', 'StrictHostKeyChecking=accept-new', scpTarget, `mkdir -p ${remoteDir}`];
 
   let lastErr = null;
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     try {
+      if (attempt === 1) await execFileAsync('ssh', mkdirArgs, { timeout: 15000 });
       await execFileAsync('scp', scpArgs, { timeout: 25000 });
       await execFileAsync('ssh', sshArgs, { timeout: 15000 });
       return { uploaded: true, attempt };
@@ -121,7 +124,8 @@ export async function runCaptureLoop({
     let tick = 0;
 
     while (true) {
-      const phase = phaseOverride || (await fetchPhase(dashboardUrl));
+      // a null phase is a transient agent read miss, not a phase change: keep the active phase
+      const phase = phaseOverride || (await fetchPhase(dashboardUrl)) || activePhase;
 
       if (phase !== 'train' && phase !== 'eval') {
         if (activePhase !== null) {

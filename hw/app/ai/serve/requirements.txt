@@ -3,5 +3,5 @@ uvicorn[standard]==0.34.0
 python-multipart==0.0.20
 numpy==2.2.4
 opencv-python-headless==4.11.0.86
-ultralytics==8.3.94
+ultralytics==8.4.250  # 8.3.94 requires numpy<=2.1.1, conflicts with numpy==2.2.4; 8.4.250 is the rehearsed version
 httpx==0.28.1

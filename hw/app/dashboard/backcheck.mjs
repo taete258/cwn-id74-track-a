@@ -16,7 +16,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { assertBlurFound, injectVastBlur, resolveStorageStatePath } from './vast_shot.mjs';
+import { resolveStorageStatePath } from './vast_shot.mjs';
 
 const execFileAsync = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -104,10 +104,62 @@ async function transcodeToMp4(webmPath, mp4Path) {
   }
 }
 
+// Blur exactly what is private: the balance value (read from the top bar "Credit: $X") wherever it appears,
+// plus emails and key-like strings. Instance line items (start, end, amount) must stay readable for E1c.
+async function blurPrivate(page) {
+  return await page.evaluate(() => {
+    const leaves = [...document.querySelectorAll('body *')].filter((e) => e.childElementCount === 0);
+    const top = leaves.find((e) => /^\s*Credit:\s*\$/.test(e.parentElement?.textContent || '') && /\$\s*\d/.test(e.textContent || ''));
+    const bal = top ? top.textContent.trim() : null;
+    let balanceCount = 0;
+    for (const e of leaves) {
+      const t = (e.textContent || '').trim();
+      const isBal = bal && t === bal;
+      const isPrivate = /[\w.%+-]+@[\w.-]+\.[a-z]{2,}/i.test(t) || /\b[a-f0-9]{32,}\b/i.test(t) || /github_pat_/.test(t);
+      if ((isBal || isPrivate) && !e.classList.contains('hw-privacy-blur')) {
+        e.classList.add('hw-privacy-blur');
+        if (isBal) balanceCount += 1;
+      }
+    }
+    const leaked = bal ? leaves.some((e) => (e.textContent || '').trim() === bal && !e.closest('.hw-privacy-blur')) : false;
+    return { bal: Boolean(bal), balanceCount, leaked };
+  });
+}
+
+async function showBlurred(page, url, { tag, nonce, dwell, scrollToText }) {
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+  // wait until the top-bar balance has rendered, so we know what to blur
+  await page.waitForFunction(() => /Credit:\s*\$\s*\d/.test(document.body?.innerText || ''), null, { timeout: 15000 });
+  await page.addStyleTag({ content: '.hw-privacy-blur{filter:blur(12px)!important;color:transparent!important;text-shadow:0 0 10px rgba(0,0,0,.5)!important}' });
+  const st = await blurPrivate(page);
+  if (!st.bal || st.balanceCount < 1 || st.leaked) throw new Error(`balance blur failed on ${url}: ${JSON.stringify(st)}`);
+  if (scrollToText) {
+    const row = page.getByText(scrollToText, { exact: true }).first();
+    await row.waitFor({ timeout: 10000 });
+    await row.scrollIntoViewIfNeeded();
+    await page.evaluate((t) => [...document.querySelectorAll('span,div,p')].find((e) => e.childElementCount === 0 && e.textContent.trim() === t)?.scrollIntoView({ block: 'center' }), scrollToText);
+    // Expand the row: Vast shows dates only; the breakdown adds hours used per item (GPU, storage, transfer).
+    const box = await row.boundingBox();
+    if (box) await page.mouse.click(1186, box.y + box.height / 2);
+    await page.waitForTimeout(800);
+    await blurPrivate(page);
+  }
+  await injectCornerOverlay(page, { tag, nonce });
+  await page.evaluate(() => { window.__hwShow = true; document.getElementById('hw-hide')?.remove(); });
+  const end = Date.now() + dwell;
+  while (Date.now() < end) {
+    const s2 = await blurPrivate(page); // re-blur anything the SPA re-renders
+    if (s2.leaked) throw new Error(`balance re-rendered unblurred on ${url}`);
+    await page.waitForTimeout(400);
+  }
+}
+
 export async function recordBackcheck({
   billingUrl = process.env.VAST_BILLING_URL || 'https://cloud.vast.ai/billing/',
   instancesUrl = process.env.VAST_INSTANCES_URL || 'https://cloud.vast.ai/instances/',
   outPath = process.env.BACKCHECK_OUT || path.join(HERE, 'vast_backcheck.mp4'),
+  instanceId = process.env.VAST_INSTANCE_ID || '',
   storageStatePath = resolveStorageStatePath(),
   tag = process.env.STUDENT_TAG || 'hw-74a-6q9pct',
   nonce = process.env.NONCE || '',
@@ -124,23 +176,24 @@ export async function recordBackcheck({
       viewport: { width: 1280, height: 720 },
       recordVideo: { dir: tmpVideoDir, size: { width: 1280, height: 720 } },
     });
+    await context.addInitScript(() => {
+      const add = () => {
+        if (window.__hwShow || !document.documentElement || document.getElementById('hw-hide')) return;
+        const st = document.createElement('style');
+        st.id = 'hw-hide';
+        st.textContent = 'html{opacity:0 !important}'; // page stays blank until the balance is blurred
+        document.documentElement.appendChild(st);
+      };
+      new MutationObserver(add).observe(document, { childList: true, subtree: true });
+      add();
+    });
     const page = await context.newPage();
 
     // Step 1: Billing page
-    await page.goto(billingUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
-    const blurBilling = await injectVastBlur(page);
-    assertBlurFound(blurBilling);
-    await injectCornerOverlay(page, { tag, nonce });
-    await page.waitForTimeout(safeDwell);
+    await showBlurred(page, billingUrl, { tag, nonce, dwell: safeDwell, scrollToText: instanceId });
 
     // Step 2: Instances page (empty)
-    await page.goto(instancesUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
-    const blurInstances = await injectVastBlur(page);
-    assertBlurFound(blurInstances);
-    await injectCornerOverlay(page, { tag, nonce });
-    await page.waitForTimeout(safeDwell);
+    await showBlurred(page, instancesUrl, { tag, nonce, dwell: safeDwell });
 
     const video = page.video();
     await context.close();
@@ -164,6 +217,7 @@ async function main() {
     else if (args[i] === '--billing-url' && args[i + 1]) opts.billingUrl = args[++i];
     else if (args[i] === '--instances-url' && args[i + 1]) opts.instancesUrl = args[++i];
     else if (args[i] === '--tag' && args[i + 1]) opts.tag = args[++i];
+    else if (args[i] === '--instance-id' && args[i + 1]) opts.instanceId = args[++i];
     else if (args[i] === '--nonce' && args[i + 1]) opts.nonce = args[++i];
     else if (args[i] === '--dwell-ms' && args[i + 1]) opts.dwellMs = Number(args[++i]);
   }

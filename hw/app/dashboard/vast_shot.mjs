@@ -140,7 +140,8 @@ export async function injectVastBlur(page) {
 }
 
 export function assertBlurFound(stats) {
-  if (!stats || stats.emailCount < 1 || stats.balanceCount < 1) {
+  // current Vast UI hides the email behind an avatar menu; the balance is always in the header, so it is the fail-closed target
+  if (!stats || stats.balanceCount < 1) {
     throw new Error(
       `Refusing to save screenshot: required privacy blur targets not found ` +
         `(email=${stats?.emailCount ?? 0}, balance=${stats?.balanceCount ?? 0}, apikey=${stats?.apiKeyCount ?? 0}). ` +
