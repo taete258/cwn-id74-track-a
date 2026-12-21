@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>SiteGate · Live Training Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 42px 1fr;
+      width: 1280px;
+      height: 720px;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 0 12px;
+    }
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #f9fafb;
+      letter-spacing: 0.2px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .chip-label { color: var(--muted); font-family: inherit; }
+    .chip-val { color: #f3f4f6; font-weight: 600; }
+    .phase-badge {
+      background: #0ea5e9;
+      color: #082f49;
+      border: none;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .phase-empty {
+      background: #374151;
+      color: #d1d5db;
+    }
+    .clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #0f172a;
+      border: 1px solid #1e3a5f;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      min-height: 0;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1f2937;
+      flex-shrink: 0;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f3f4f6;
+    }
+    .panel-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px;
+      border: 1px dashed #374151;
+      border-radius: 6px;
+      background: #0d1320;
+    }
+    /* Panel 1: Vast */
+    .vast-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090d14;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #1f2937;
+    }
+    .vast-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    /* Panel 2: GPU */
+    .gpu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      justify-content: flex-start;
+    }
+    .gpu-card {
+      background: #0d1320;
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gpu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .gpu-name { font-weight: 700; color: #f3f4f6; }
+    .gpu-stats {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 90px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #1f2937;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bar-util { background: var(--green); }
+    .bar-mem { background: var(--accent); }
+    .bar-val {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #e5e7eb;
+    }
+    /* Panel 3: Train Curves */
+    .train-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      min-height: 0;
+    }
+    .train-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .metric-pill {
+      background: #0d1320;
+      border: 1px solid #1f2937;
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+    .chart-box {
+      flex: 1;
+      min-height: 0;
+      background: #090d14;
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      position: relative;
+    }
+    canvas#lossChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Panel 4: Eval */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      height: 100%;
+      min-height: 0;
+    }
+    .eval-card {
+      background: #0d1320;
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .eval-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eval-nums {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .err-bad { color: var(--red); font-weight: 700; }
+    .err-ok { color: var(--green); font-weight: 700; }
+    .up-list {
+      flex: 1;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #d1d5db;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .up-row {
+      display: flex;
+      justify-content: space-between;
+      background: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hud" data-testid="hud-bar">
+      <div class="hud-left">
+        <span class="title">SiteGate · Live Training Dashboard</span>
+        <span class="chip"><span class="chip-label">TAG</span><span class="chip-val" id="hud-tag">hw-74a-6q9pct</span></span>
+        <span class="chip phase-badge phase-empty" id="hud-phase">PHASE: ยังไม่มีข้อมูล</span>
+      </div>
+      <div class="hud-right">
+        <span class="chip"><span class="chip-label">NONCE</span><span class="chip-val" id="hud-nonce">ยังไม่มีข้อมูล</span></span>
+        <span class="chip"><span class="chip-label">SHA</span><span class="chip-val" id="hud-sha">ยังไม่มีข้อมูล</span></span>
+        <span class="clock" id="hud-clock">--:--:-- UTC</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Panel 1: Top Left - Vast.ai Instances -->
+      <section class="panel" id="panel-vast" data-testid="panel-vast">
+        <div class="panel-head">
+          <span class="panel-title">1 · Vast.ai Instances</span>
+          <span class="panel-meta" id="vast-meta">ยังไม่มีข้อมูล</span>
+        </div>
+        <div class="panel-body" id="vast-body">
+          <div class="empty-state">ยังไม่มีข้อมูล</div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Top Right - nvidia-smi -->
+      <section class="panel" id="panel-gpu" data-testid="panel-gpu">
+        <div class="panel-head">
+          <span class="panel-title">2 · nvidia-smi (GPU 0 &amp; GPU 1)</span>
+          <span class="panel-meta" id="gpu-meta">อัปเดตทุก 3s</span>
+        </div>
+        <div class="panel-body" id="gpu-body">
+          <div class="empty-state">ยังไม่มีข้อมูล</div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Bottom Left - Train/Val Curves -->
+      <section class="panel" id="panel-train" data-testid="panel-train">
+        <div class="panel-head">
+          <span class="panel-title">3 · Train / Val Loss &amp; Metric</span>
+          <span class="panel-meta" id="train-meta">ยังไม่มีข้อมูล</span>
+        </div>
+        <div class="panel-body" id="train-body">
+          <div class="empty-state">ยังไม่มีข้อมูล</div>
+        </div>
+      </section>
+
+      <!-- Panel 4: Bottom Right - Eval Progress -->
+      <section class="panel" id="panel-eval" data-testid="panel-eval">
+        <div class="panel-head">
+          <span class="panel-title">4 · Eval Progress &amp; Upstreams</span>
+          <span class="panel-meta" id="eval-meta">ยังไม่มีข้อมูล</span>
+        </div>
+        <div class="panel-body" id="eval-body">
+          <div class="empty-state">ยังไม่มีข้อมูล</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const NO_DATA = 'ยังไม่มีข้อมูล';
+
+    function updateClock() {
+      const now = new Date();
+      const iso = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      document.getElementById('hud-clock').textContent = iso;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderHud(data) {
+      const agent = data.agent || {};
+      document.getElementById('hud-tag').textContent = data.tag || agent.tag || NO_DATA;
+      document.getElementById('hud-nonce').textContent = data.nonce || agent.nonce || NO_DATA;
+      document.getElementById('hud-sha').textContent = agent.evidence_sha || NO_DATA;
+
+      const phaseEl = document.getElementById('hud-phase');
+      if (agent.phase) {
+        phaseEl.textContent = 'PHASE: ' + agent.phase;
+        phaseEl.classList.remove('phase-empty');
+      } else {
+        phaseEl.textContent = 'PHASE: ' + NO_DATA;
+        phaseEl.classList.add('phase-empty');
+      }
+    }
+
+    function renderVast(vast) {
+      const meta = document.getElementById('vast-meta');
+      const body = document.getElementById('vast-body');
+      if (!vast || !vast.available || !vast.url) {
+        meta.textContent = NO_DATA;
+        body.innerHTML = `<div class="empty-state">${NO_DATA}</div>`;
+        return;
+      }
+      meta.textContent = vast.mtime_utc || NO_DATA;
+      const existing = body.querySelector('img');
+      if (existing && existing.getAttribute('data-url') === vast.url) {
+        return;
+      }
+      body.innerHTML = `<div class="vast-wrap"><img src="${esc(vast.url)}" data-url="${esc(vast.url)}" alt="Vast.ai Instances" /></div>`;
+    }
+
+    function renderGpu(data) {
+      const meta = document.getElementById('gpu-meta');
+      const body = document.getElementById('gpu-body');
+      const smi = data.agent && data.agent.nvidia_smi;
+      if (!data.agent_ok) {
+        meta.textContent = 'agent: ' + NO_DATA;
+        body.innerHTML = `<div class="empty-state">${NO_DATA}</div>`;
+        return;
+      }
+      if (!smi || !smi.available || !Array.isArray(smi.gpus) || smi.gpus.length === 0) {
+        meta.textContent = smi && smi.error ? smi.error : NO_DATA;
+        body.innerHTML = `<div class="empty-state">${NO_DATA}</div>`;
+        return;
+      }
+      meta.textContent = `${smi.gpus.length} GPU · ${data.agent.ts_utc || ''}`;
+      body.innerHTML = '<div class="gpu-list">' + smi.gpus.map(g => {
+        const util = g.util_pct != null ? g.util_pct : 0;
+        const memUsed = g.mem_used_mb != null ? g.mem_used_mb : 0;
+        const memTot = g.mem_total_mb != null && g.mem_total_mb > 0 ? g.mem_total_mb : 1;
+        const memPct = Math.min(100, Math.round((memUsed / memTot) * 100));
+        const utilTxt = g.util_pct != null ? `${g.util_pct.toFixed(0)}%` : NO_DATA;
+        const memTxt = (g.mem_used_mb != null && g.mem_total_mb != null)
+          ? `${Math.round(g.mem_used_mb)}/${Math.round(g.mem_total_mb)} MB`
+          : NO_DATA;
+        const tempTxt = g.temp_c != null ? `${Math.round(g.temp_c)}°C` : NO_DATA;
+        const pwrTxt = g.power_w != null ? `${g.power_w.toFixed(0)}W` : NO_DATA;
+        const shortUuid = g.uuid ? String(g.uuid).slice(0, 14) : NO_DATA;
+        return `
+          <div class="gpu-card">
+            <div class="gpu-top">
+              <span class="gpu-name">GPU ${g.index != null ? g.index : '?'} · ${esc(g.name || NO_DATA)}</span>
+              <span class="gpu-stats">${esc(shortUuid)} · ${tempTxt} · ${pwrTxt}</span>
+            </div>
+            <div class="bar-row">
+              <span>Util</span>
+              <div class="bar-track"><div class="bar-fill bar-util" style="width:${util}%"></div></div>
+              <span class="bar-val">${utilTxt}</span>
+            </div>
+            <div class="bar-row">
+              <span>VRAM</span>
+              <div class="bar-track"><div class="bar-fill bar-mem" style="width:${memPct}%"></div></div>
+              <span class="bar-val">${memTxt}</span>
+            </div>
+          </div>
+        `;
+      }).join('') + '</div>';
+    }
+
+    function drawChart(canvas, trainRows, valRows) {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(120, Math.floor(rect.height));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 42, r: 42, t: 14, b: 22 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+
+      const tLosses = trainRows.filter(r => r.train_loss != null && r.step != null);
+      const vLosses = valRows.filter(r => r.val_loss != null && r.step != null);
+      const vMetrics = valRows.filter(r => r.val_metric != null && r.step != null);
+
+      const allSteps = [...tLosses, ...vLosses, ...vMetrics].map(r => r.step);
+      const minStep = Math.min(...allSteps);
+      const maxStep = Math.max(...allSteps, minStep + 1);
+
+      const lossVals = [...tLosses.map(r => r.train_loss), ...vLosses.map(r => r.val_loss)];
+      const minLoss = lossVals.length ? Math.min(...lossVals) : 0;
+      const maxLoss = lossVals.length ? Math.max(...lossVals, minLoss + 0.01) : 1;
+
+      const xFor = s => pad.l + ((s - minStep) / (maxStep - minStep)) * cw;
+      const yLoss = v => pad.t + ch - ((v - minLoss) / (maxLoss - minLoss)) * ch;
+      const yMetric = v => pad.t + ch - (Math.max(0, Math.min(1, v))) * ch;
+
+      // Grid
+      ctx.strokeStyle = '#1f2937';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ch * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+      }
+
+      // Left axis labels (loss)
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '10px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(maxLoss.toFixed(2), pad.l - 4, pad.t + 8);
+      ctx.fillText(minLoss.toFixed(2), pad.l - 4, pad.t + ch);
+
+      // Right axis labels (metric 0..1)
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#a78bfa';
+      ctx.fillText('1.0', w - pad.r + 4, pad.t + 8);
+      ctx.fillText('0.0', w - pad.r + 4, pad.t + ch);
+
+      // X axis labels
+      ctx.fillStyle = '#9ca3af';
+      ctx.textAlign = 'left';
+      ctx.fillText(`step ${minStep}`, pad.l, h - 5);
+      ctx.textAlign = 'right';
+      ctx.fillText(`step ${maxStep}`, w - pad.r, h - 5);
+
+      function plotLine(pts, yFn, color) {
+        if (pts.length === 0) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const x = xFor(p.x);
+          const y = yFn(p.y);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      plotLine(tLosses.map(r => ({ x: r.step, y: r.train_loss })), yLoss, '#38bdf8');
+      plotLine(vLosses.map(r => ({ x: r.step, y: r.val_loss })), yLoss, '#f59e0b');
+      plotLine(vMetrics.map(r => ({ x: r.step, y: r.val_metric })), yMetric, '#a78bfa');
+
+      // Legend
+      ctx.font = '10px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('● train_loss', pad.l + 6, pad.t + 10);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('● val_loss', pad.l + 78, pad.t + 10);
+      ctx.fillStyle = '#a78bfa'; ctx.fillText('● val_metric', pad.l + 142, pad.t + 10);
+    }
+
+    function renderTrain(data) {
+      const meta = document.getElementById('train-meta');
+      const body = document.getElementById('train-body');
+      const tlog = data.agent && data.agent.train_log;
+      const vlog = data.agent && data.agent.val_log;
+      const tRows = (tlog && tlog.rows) || [];
+      const vRows = (vlog && vlog.rows) || [];
+
+      if (tRows.length === 0 && vRows.length === 0) {
+        meta.textContent = NO_DATA;
+        body.innerHTML = `<div class="empty-state">${NO_DATA}</div>`;
+        return;
+      }
+
+      const lastT = tRows[tRows.length - 1] || {};
+      const lastV = vRows[vRows.length - 1] || {};
+      meta.textContent = `train:${tlog ? tlog.total_rows : 0} steps · val:${vlog ? vlog.total_rows : 0} epochs`;
+
+      const stepTxt = lastT.step != null ? lastT.step : (lastV.step != null ? lastV.step : NO_DATA);
+      const epochTxt = lastV.epoch != null ? lastV.epoch : (lastT.epoch != null ? lastT.epoch : NO_DATA);
+      const tLossTxt = lastT.train_loss != null ? lastT.train_loss.toFixed(4) : NO_DATA;
+      const vLossTxt = lastV.val_loss != null ? lastV.val_loss.toFixed(4) : NO_DATA;
+      const vMetTxt = lastV.val_metric != null ? lastV.val_metric.toFixed(3) : NO_DATA;
+
+      body.innerHTML = `
+        <div class="train-layout">
+          <div class="train-metrics">
+            <span class="metric-pill">epoch: ${epochTxt}</span>
+            <span class="metric-pill">step: ${stepTxt}</span>
+            <span class="metric-pill" style="color:#38bdf8">train_loss: ${tLossTxt}</span>
+            <span class="metric-pill" style="color:#f59e0b">val_loss: ${vLossTxt}</span>
+            <span class="metric-pill" style="color:#a78bfa">val_metric: ${vMetTxt}</span>
+          </div>
+          <div class="chart-box"><canvas id="lossChart"></canvas></div>
+        </div>
+      `;
+      const canvas = document.getElementById('lossChart');
+      drawChart(canvas, tRows, vRows);
+    }
+
+    function renderEvalCard(title, item) {
+      if (!item || !item.exists) {
+        return `
+          <div class="eval-card">
+            <div class="eval-title"><span>${esc(title)}</span></div>
+            <div class="empty-state" style="margin:auto 0;padding:12px;">${NO_DATA}</div>
+          </div>
+        `;
+      }
+      const total = item.total != null ? item.total : null;
+      const progressTxt = total != null ? `${item.count} / ${total}` : `${item.count}`;
+      const pct = total != null && total > 0 ? Math.min(100, Math.round((item.count / total) * 100)) : 0;
+      const errCls = item.errors > 0 ? 'err-bad' : 'err-ok';
+      const ups = Object.entries(item.upstreams || {});
+      const upHtml = ups.length
+        ? ups.map(([k, v]) => `<div class="up-row"><span>${esc(k)}</span><span>${v}</span></div>`).join('')
+        : `<div class="up-row"><span>upstream</span><span>${NO_DATA}</span></div>`;
+
+      return `
+        <div class="eval-card">
+          <div class="eval-title"><span>${esc(title)}</span><span>${progressTxt}</span></div>
+          <div class="bar-track"><div class="bar-fill bar-mem" style="width:${pct}%"></div></div>
+          <div class="eval-nums">
+            <span>ตอบแล้ว: ${progressTxt}</span>
+            <span class="${errCls}">errors: ${item.errors}</span>
+          </div>
+          <div class="up-list">${upHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderEval(data) {
+      const meta = document.getElementById('eval-meta');
+      const body = document.getElementById('eval-body');
+      const preds = data.agent && data.agent.predictions;
+      if (!preds || ((!preds.baseline || !preds.baseline.exists) && (!preds.trained || !preds.trained.exists))) {
+        meta.textContent = NO_DATA;
+        body.innerHTML = `<div class="empty-state">${NO_DATA}</div>`;
+        return;
+      }
+      meta.textContent = preds.manifest_total != null ? `manifest: ${preds.manifest_total}` : 'eval';
+      body.innerHTML = `
+        <div class="eval-grid">
+          ${renderEvalCard('baseline_predictions.jsonl', preds.baseline)}
+          ${renderEvalCard('predictions.jsonl', preds.trained)}
+        </div>
+      `;
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch('/api/data', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderHud(data);
+        renderVast(data.vast_image);
+        renderGpu(data);
+        renderTrain(data);
+        renderEval(data);
+      } catch (err) {
+        document.getElementById('gpu-meta').textContent = NO_DATA;
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

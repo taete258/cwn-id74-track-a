@@ -1,0 +1,16 @@
+{
+  "name": "sitegate-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live Training Dashboard and Playwright evidence capturers for SiteGate (hw-74a-6q9pct)",
+  "scripts": {
+    "vast-shot": "node vast_shot.mjs",
+    "capture": "node capture.mjs",
+    "backcheck": "node backcheck.mjs",
+    "web-gif": "node web_gif.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

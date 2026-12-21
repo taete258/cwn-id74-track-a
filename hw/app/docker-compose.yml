@@ -1,0 +1,83 @@
+services:
+  db:
+    image: postgres:17.5-alpine
+    environment:
+      POSTGRES_DB: sitegate
+      POSTGRES_USER: sitegate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sitegate-local-password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sitegate -d sitegate"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://sitegate:sitegate-local-password@db:5432/sitegate}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-only-key}
+      TELEMETRY_URL: ${TELEMETRY_URL:-}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      DISPATCHER_WORKERS: ${DISPATCHER_WORKERS:-8}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-74a-6q9pct}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+    ports:
+      - "127.0.0.1:3430:3000"
+    volumes:
+      - ../../.git:/repo-git:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27.5-alpine
+    environment:
+      NGINX_ENVSUBST_TEMPLATE_DIR: /etc/nginx/templates-main
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      NGINX_ENVSUBST_FILTER: '^(AI_API_KEY|STUDENT_TAG)$'
+      AI_API_KEY: ${AI_API_KEY:-mock-only-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-74a-6q9pct}
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/templates-main/nginx.conf.template:ro
+      - ./logs:/var/log/nginx
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+    environment:
+      PORT: "8101"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-only-key}
+    expose:
+      - "8101"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+    environment:
+      PORT: "8201"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-only-key}
+    expose:
+      - "8201"
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

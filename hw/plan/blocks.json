@@ -1,0 +1,203 @@
+{
+ "goal": "สร้าง SiteGate (Final Homework แทร็ก A ข้อ 7) ให้ครบ: เว็บ Next.js + PostgreSQL Outbox + Dispatcher + โหมดจำลอง และสคริปต์เทรน YOLO11s, serving 2 GPU, วัดคุณภาพ, ยิงโหลด, Failover, dashboard ที่ออกไฟล์หลักฐานตรงตามโจทย์",
+ "name": "sitegate",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครง Docker Compose และ Next.js",
+   "size": "S",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "docker-compose.yml",
+   "done": "มี 5 service ชื่อ web db nginx mock-ai-0 mock-ai-1 · เว็บพอร์ต 3430 · .env.example ครบตามโจทย์ · npm install ใน web/ ผ่านและมี package-lock.json",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: docker-compose.yml, .env.example, .gitignore, logs/.gitkeep, web/package.json, web/package-lock.json, web/tsconfig.json, web/next.config.mjs, web/Dockerfile, web/.dockerignore, web/instrumentation.ts. nginx ใช้ template: mount ./nginx/nginx.conf ไปที่ /etc/nginx/templates-main/nginx.conf.template แล้วตั้ง NGINX_ENVSUBST_TEMPLATE_DIR=/etc/nginx/templates-main, NGINX_ENVSUBST_OUTPUT_DIR=/etc/nginx, NGINX_ENVSUBST_FILTER=^(AI_API_KEY|STUDENT_TAG)$ และส่ง env 2 ตัวนี้ให้ nginx. ใช้ Next.js App Router + TypeScript + pg + zod เท่าที่จำเป็น ไม่ใช้ ORM หรือ message broker ตรึงรุ่นของ image และ package. CSS ธรรมดา ไม่ต้องมี Tailwind. web ผูก 127.0.0.1:3430 · db ใช้ named volume + healthcheck · web รอ db healthy · เปิดครั้งแรกสร้างตารางและ seed เองจาก instrumentation.ts ซึ่งเรียก migrate() ใน lib/db.ts แล้ว startDispatcher() ใน lib/dispatcher.ts (import แบบ dynamic เฉพาะ NEXT_RUNTIME=nodejs; 2 ไฟล์นั้นบล็อก B03 และ B06 เขียน). nginx mount ./logs:/var/log/nginx · mock-ai build จาก ./mock-ai ด้วย env PORT=8101 และ 8201, MOCK_DELAY_MS, AI_API_KEY. commit สำหรับ build-stamp: mount ../../.git:/repo-git:ro ให้ web อ่าน HEAD ตอนรัน (รองรับ ref, packed-refs, detached) มี GIT_COMMIT แทนได้. env เพิ่มที่ต้องมีค่าตั้งต้นใช้ได้ทันที: DATABASE_URL, AI_BASE_URL=http://nginx:8080, AI_API_KEY=mock-only-key, TELEMETRY_URL ว่าง, VAST_INSTANCE_ID ว่าง, DISPATCHER_WORKERS=8, APP_PASSWORD ว่าง (โหมด gpu ต้องตั้ง).",
+   "timeout": 2400
+  },
+  {
+   "id": "B02",
+   "title": "โลโก้ SiteGate",
+   "size": "S",
+   "depends_on": [],
+   "skill": "image",
+   "difficulty": 1,
+   "output": "web/public/logo.png",
+   "done": "PNG สี่เหลี่ยมจัตุรัส รูปหมวกนิรภัยกับประตูไซต์ อ่านออกเมื่อย่อเหลือ 32 px ไม่มีตัวหนังสือ",
+   "detail": "โลโก้แบบ flat icon ของเว็บตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์ก่อสร้าง สีเหลืองอำพันกับน้ำเงินเข้ม พื้นเรียบ",
+   "timeout": 2400,
+   "worker": "gyolo"
+  },
+  {
+   "id": "B03",
+   "title": "Schema, migration และบัญชีทดสอบ",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "web/lib/db.ts",
+   "done": "ตารางครบตาม ER ใน DESIGN.md · migrate() เรียกซ้ำได้ · มี 4 บัญชีและ 2 หน่วยงาน · npx tsc --noEmit ไม่มี error จากไฟล์ของบล็อกนี้",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: web/lib/db.ts (pool, tx helper, migrate), web/lib/schema.ts (SQL เป็น string เพื่อให้ติดไปกับ build), web/lib/password.ts (scrypt ของ node:crypto). original_status เขียนครั้งเดียว · overrides เพิ่มได้อย่างเดียว · index ตาม DESIGN.md หัวข้อ 2 · migrate ใช้ advisory lock กันรันซ้อน. โหมด mock รหัสผ่าน Hw-test-pass · โหมด gpu ใช้ APP_PASSWORD และต้องหยุดพร้อมข้อความชัดเจนถ้าไม่ตั้ง.",
+   "timeout": 2400
+  },
+  {
+   "id": "B04",
+   "title": "กติกา R1–R4 · G1–G12 · BUG_MODE",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "difficulty": 3,
+   "output": "web/lib/rules.ts",
+   "done": "ค่าขอบทุกจุดใน REQUIREMENTS.md หัวข้อ 2 ถูก · BUG_MODE=1 ผิดครบ 3 ข้อตาม BUGS-SECRET.md เฉพาะที่ค่าขอบ · npm test ผ่าน · ไม่มีคำใบ้ของบั๊กนอก rules.ts",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: web/lib/rules.ts (ฟังก์ชันล้วน ไม่แตะฐานข้อมูล), web/tests/rules.test.ts (node:test ผ่าน tsx หรือวิธีที่ package.json รองรับ). สเปกบั๊กอยู่ที่ /workspace/hwA/secret/BUGS-SECRET.md อ่านได้เฉพาะบล็อกนี้ ห้ามคัดลอกเนื้อหาไป board, log หรือไฟล์อื่น. ไฟล์ test ทดสอบเฉพาะโหมดปกติ ห้ามมี test ของ BUG_MODE. export: evaluateStatus({P,NH,NM,NV}), validateBatch(n, urgent), validateImage({name,mime,size}), admission(pending,n,urgent) คืน retryAfter, pickUrgent(urgentWaiting,normalWaiting,streak), MAX_ATTEMPTS, validateReason(text), okRateTenths(ok,warn,alert) คืนจำนวนเต็มหรือ null, formatRate, isRed(tenths), CSV_COLUMNS, canAccess(role,page). เทียบร้อยละด้วยจำนวนเต็ม ปัดครึ่งขึ้น.",
+   "timeout": 2400,
+   "worker": "cyolo",
+   "max_rounds": 3
+  },
+  {
+   "id": "B05",
+   "title": "ตัวประมวลผลจำลองและ NGINX โหมดจำลอง",
+   "size": "S",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "nginx/nginx.conf",
+   "done": "mock ตอบตามชื่อไฟล์ · poison 500 ทุกครั้ง · fail2 500 เมื่อ X-Attempt เป็น 1 หรือ 2 · NGINX ใช้ least_conn + Failover + log_format hw · มี test ของ mock ผ่าน",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: mock-ai/server.js (node:http ไม่มี dependency), mock-ai/server.test.js, mock-ai/package.json, mock-ai/Dockerfile, nginx/nginx.conf. API contract ตาม DESIGN.md หัวข้อ 5 ทั้ง request, response และ header. upstream 2 ตัวพอร์ต mock-ai-0:8101 และ mock-ai-1:8201. NGINX ต้องเริ่มได้และกู้คืนได้เมื่อ mock ตัวหนึ่งหยุดหรือเปิดใหม่ (zone + resolver 127.0.0.11 + server ... resolve ใน NGINX รุ่น ≥ 1.27.3) · ห้าม retry เมื่อ upstream ตอบ 500 · คำขอ key ผิดตอบ 401. ห้ามใส่ key ตรง ๆ ใน conf: nginx/nginx.conf เป็น template ที่ docker-compose.yml ของ B01 แทนค่าด้วย envsubst เฉพาะตัวแปร AI_API_KEY กับ STUDENT_TAG โดยไม่ทำลายตัวแปรของ NGINX.",
+   "timeout": 2400
+  },
+  {
+   "id": "B06",
+   "title": "Dispatcher: 4:1 · ลองซ้ำ · telemetry",
+   "size": "M",
+   "depends_on": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "skill": "review",
+   "difficulty": 4,
+   "output": "web/lib/dispatcher.ts",
+   "done": "การหยิบเป็นทีละรายการใน transaction เดียว · ด่วนติดกันไม่เกิน 4 เมื่อมีปกติรอ · attempts ไม่เกิน 3 แม้ process ดับ · reset และ pause ไม่ทำให้ผลเก่าเขียนทับ · npx tsc --noEmit ผ่านในไฟล์ของบล็อกนี้",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: web/lib/dispatcher.ts, web/lib/ai-client.ts, web/lib/telemetry.ts, web/tests/dispatcher.test.ts (ทดสอบส่วนที่ไม่ต้องมีฐานข้อมูล). ทำตาม DESIGN.md หัวข้อ 6 ทุกข้อ. ai-client ส่ง multipart ช่อง file ชื่อไฟล์เดิม + Bearer + X-Attempt timeout 60 วินาที คืน answer, raw, x_upstream, x_request_id ตามที่ได้รับ ไม่สร้างเอง. startDispatcher ต้องเริ่มได้ครั้งเดียวต่อ process (globalThis) · เปิดใหม่แล้วกู้รายการ PROCESSING ตาม DESIGN.md. telemetry: โหมด mock นับจาก X-Upstream ของทุกคำตอบ รวมกรณีหลายที่อยู่ · โหมด gpu อ่าน TELEMETRY_URL (JSON {upstreams:[{upstream,count,last_ok_at,last_fail_at}]}) รวมเป็นแถวต่อพอร์ต · กติกา up/down ตามโจทย์. export: startDispatcher(), setPaused(bool), resetAll(), getTelemetry().",
+   "timeout": 2400,
+   "worker": "cyolo",
+   "max_rounds": 3
+  },
+  {
+   "id": "B07",
+   "title": "API ทั้งหมดและสิทธิ์",
+   "size": "M",
+   "depends_on": [
+    "B03",
+    "B04",
+    "B06"
+   ],
+   "skill": "gyolo",
+   "difficulty": 3,
+   "output": "web/app/api/submit/route.ts",
+   "done": "ทุก API ตรวจสิทธิ์ที่เซิร์ฟเวอร์ · ชุดที่ถูกปฏิเสธไม่มีแถวในฐานข้อมูล · 429 มี Retry-After · npx tsc --noEmit ผ่านในไฟล์ของบล็อกนี้",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: web/lib/auth.ts (session cookie httpOnly เก็บ hash ของ token), web/lib/queries.ts, web/app/api/{login,logout,health,submit,results,report,telemetry,stamp}/route.ts, web/app/api/results/[id]/override/route.ts, web/app/api/results/[id]/image/route.ts, web/app/api/report/csv/route.ts, web/app/api/test/{reset,dispatcher}/route.ts. ใช้กติกาจาก lib/rules.ts เท่านั้น ห้ามเขียนตัวเลขเพดานซ้ำ. health ตอบ {status:'ok'} เมื่อต่อฐานข้อมูลได้. submit รับ multipart files[] + urgent ใช้ pg_advisory_xact_lock ตาม DESIGN.md หัวข้อ 6 ลบไฟล์ที่เขียนแล้วถ้า transaction ล้ม. วันในรายงานคิดตาม Asia/Bangkok. test API ตอบ 404 ถ้า ENABLE_TEST_API ไม่ใช่ 1 หรือ X-Test-Key ไม่ตรง. stamp คืน tag, mode, commit แบบสั้น, เวลา UTC, instance id.",
+   "timeout": 2400
+  },
+  {
+   "id": "B08",
+   "title": "หน้าเว็บทั้งหมดและ data-testid",
+   "size": "M",
+   "depends_on": [
+    "B02",
+    "B07"
+   ],
+   "skill": "gyolo",
+   "difficulty": 3,
+   "output": "web/app/results/page.tsx",
+   "done": "data-testid และแอตทริบิวต์ครบตาม DESIGN.md หัวข้อ 7.4 · ไม่แบ่งหน้า · npm run build ผ่าน",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: web/app/layout.tsx, web/app/globals.css, web/app/page.tsx (พาไปหน้าแรกตามบทบาท), web/app/{login,submit,results,report,telemetry}/page.tsx, web/components/*. ภาษาไทย อ่านง่าย ใช้ /logo.png. /results อัปเดตทุก 1 วินาทีขณะมีงานค้าง มีตัวกรอง 'ต้องจัดการก่อน' โดยค่าเริ่มต้นแสดงทุกรายการใหม่อยู่บน · แสดง request_id และ upstream ให้เห็นในแถวเพราะใช้เป็นหลักฐานใน GIF. ฟอร์มส่งให้ API ตัดสินทุกกติกา ห้ามตรวจเพดานฝั่งเบราว์เซอร์. build-stamp ติดมุมล่างของจอทุกหน้า (fixed) เห็นได้เสมอ นาฬิกา UTC เดินทุกวินาที. ผู้ไม่มีสิทธิ์ถูกพากลับ /login. ป้ายฟอร์มและ focus ใช้คีย์บอร์ดได้.",
+   "timeout": 2400
+  },
+  {
+   "id": "B09",
+   "title": "เตรียมข้อมูลและเทรน YOLO11s",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "gyolo",
+   "difficulty": 3,
+   "output": "ai/train/train.py",
+   "done": "มี prepare_data.py train.py finish_train.py · python3 -m py_compile ผ่าน · test ของสูตร seed และการเขียน log ผ่านโดยไม่ต้องมี GPU",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: ai/train/prepare_data.py, ai/train/train.py, ai/train/finish_train.py, ai/train/common.py, ai/train/test_common.py, ai/train/requirements.txt. ดูโค้ดบทเรียนที่ /workspace/hwA/ref/lab6/. รันบนเครื่องที่เช่าเท่านั้น เขียนผลลง ~/hw/results/train/ ขณะรัน รูปแบบทุกไฟล์ตาม HW-README.md หัวข้อ 'รูปแบบของไฟล์ผล'. prepare: โหลดด้วย ROBOFLOW_API_KEY จาก env (ไม่พิมพ์ key) · ตรวจจำนวน train 2605 val 114 ไม่ตรงให้หยุด · ไม่แตะและไม่อ่าน Test Set · split.json มี id กับ sha256 ของไฟล์ · DATA-CARD.md นับภาพและกรอบแยก 10 คลาสจากไฟล์จริง · คัดลอก data.yaml. train: yolo11s.pt · seed ตามสูตรในโจทย์จาก env NONCE · ใช้ 1 GPU (callback ของ Ultralytics ไม่ติดไปกับ DDP) · ไม่ใช้ time= · train-log.csv 1 บรรทัดต่อ optimizer step จริง flush ทุกบรรทัด · val-log.csv 1 บรรทัดต่อ epoch · คัดลอก baseline.pt หลังไฟล์ของ epoch ที่ 3 ถูกบันทึกแล้ว · อย่างน้อย 10 epoch และหยุดเองก่อนครบ 45 นาที (ปรับได้ด้วย env) · ไฟล์ใน weights/. ts_utc ต้องอยู่ในช่วง PHASE=train. finish: curves.png จาก log จริง · model-card.json มี sha256 และ bytes ของ best.pt และ baseline.pt. มีโหมด --smoke ใช้ข้อมูลเล็กสำหรับซ้อม เขียนไปโฟลเดอร์อื่นที่ไม่ใช่ ~/hw/results.",
+   "timeout": 2400
+  },
+  {
+   "id": "B10",
+   "title": "Serving บน 2 GPU และ NGINX 3 แบบ",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "ai/serve/cluster.sh",
+   "done": "server.py ตอบตาม API contract · cluster.sh เปิดได้ 3 แบบ c1 c2 c3 และหยุดเฉพาะกลุ่ม GPU 1 ได้ · มีโหมด fake ที่ทดสอบได้โดยไม่มี GPU · test ผ่าน",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: ai/serve/server.py, ai/serve/cluster.sh, ai/serve/nginx.conf (c3), ai/serve/nginx_c1.conf, ai/serve/nginx_c2.conf, ai/serve/stats.py, ai/serve/test_server.py, ai/serve/requirements.txt. ต่อยอดจาก /workspace/hwA/ref/lab6/ แต่แก้ log_format, path และพอร์ตตามโจทย์. c1: 8101 MAX_BATCH=1 · c2: 8101 micro-batching · c3: 8101-8104 บน GPU 0 และ 8201-8204 บน GPU 1. raw.boxes ทุกกรอบ conf ≥ 0.10 (4 ตำแหน่ง) · answer นับที่ conf_threshold ค่าเดียว อ่านจากไฟล์ตั้งค่าเดียว · จับคลาสด้วยชื่อ. เลือก weights baseline หรือ best ด้วย argument ของ cluster.sh. upstream เขียนเป็น 127.0.0.1:พอร์ต · access_log ไฟล์เดียวต่อเนื่องที่ ~/hw/results/serving/nginx_access.log ทุกแบบ ห้ามตัดหรือหมุนไฟล์ตอนสลับแบบ (ใช้ reload) · error_log ตามโจทย์ · key อยู่ในไฟล์ include นอก repository · คำขอที่ถูกปฏิเสธก่อนถึง upstream เขียนแยก nginx_rejected.log · health check ของ cluster.sh ต้องเรียก upstream ตรง ไม่ผ่าน NGINX. max_fails=1 fail_timeout=10s. stats.py: HTTP 127.0.0.1:8090 อ่าน nginx_access.log แบบ tail แล้วคืน JSON {upstreams:[{upstream,count,last_ok_at,last_fail_at}]} รองรับหลายที่อยู่คั่นจุลภาค.",
+   "timeout": 2400
+  },
+  {
+   "id": "B11",
+   "title": "วัดคุณภาพ · ยิงโหลด · Failover · ตัวตรวจ K",
+   "size": "L",
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "skill": "review",
+   "difficulty": 4,
+   "output": "ai/loadgen/loadgen.py",
+   "done": "รันครบวงจรกับ server โหมด fake ผ่าน NGINX หรือ proxy จำลองได้ · summary คำนวณตรงกับนิยามในโจทย์ · selfcheck จับไฟล์ที่ผิดได้ · test ผ่าน",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: ai/eval/run_eval.py, ai/eval/metrics.py, ai/eval/pick_threshold.py, ai/eval/selfcheck.py, ai/eval/test_eval.py, ai/loadgen/loadgen.py, ai/loadgen/failover.py, ai/loadgen/summarize.py, ai/loadgen/test_loadgen.py. ใช้ asyncio + httpx หรือ aiohttp. ทำตาม HW-README.md หัวข้อ การวัดคุณภาพ · การวัด Serving · รูปแบบของไฟล์ผล · K1-K15 ตรงทุกตัวอักษร. run_eval: ORDER จาก NONCE · พร้อมกัน 4 · 1 คำขอต่อรายการ ไม่ส่งซ้ำ error ให้ answer null · เขียนต่อท้ายทันที · ปฏิเสธการเขียนทับไฟล์ที่มีอยู่ · ใช้ได้ทั้ง val และชุดลับ ทั้ง baseline และ trained. pick_threshold ใช้ validation เท่านั้นและต้องปฏิเสธ path ของ hidden_eval. loadgen: closed-loop ขั้น N ตามตารางแทร็ก A warm-up 10 + วัด 60 วินาที กติกาหยุด · request_id และ x_upstream จาก header ที่ได้รับ · เวลา UTC มิลลิวินาที · buffer ไม่ทำให้เวลาเพี้ยน. failover: N_f, 90 วินาที, หยุดกลุ่ม GPU 1 ด้วย cluster.sh ที่วินาที 30. summarize: nearest-rank, ใช้ run แรก. selfcheck: ตรวจ K1 K2 K5 K6 K7 K8 K9 K10 K11 K15 จากไฟล์จริง รายงาน PASS/FAIL/ยังไม่มีไฟล์ ห้ามแก้ไฟล์. ชื่อไฟล์ผลตาม HW-README.md. ไฟล์ทดลองทั้งหมดอยู่ใน temp dir.",
+   "timeout": 3600,
+   "worker": "gyolo",
+   "max_rounds": 3
+  },
+  {
+   "id": "B12",
+   "title": "Live Training Dashboard และตัวจับภาพ",
+   "size": "M",
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "skill": "gyolo",
+   "difficulty": 3,
+   "output": "dashboard/server.py",
+   "done": "หน้า 1280×720 มี 4 ช่องและมุมจอครบตามโจทย์ · capture.mjs จับทุก 20 วินาทีแบบไม่สะสมความคลาดเคลื่อน · เบลอก่อนจับทุกภาพ · ทดสอบกับไฟล์ตัวอย่างใน temp dir ได้",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. ไฟล์: dashboard/server.py (stdlib), dashboard/index.html (ไม่โหลดอะไรจากอินเทอร์เน็ต), dashboard/agent.py (รันบนเครื่องที่เช่า คืน JSON: nvidia-smi, ท้าย train-log/val-log, จำนวนบรรทัดและ error และต่อ upstream ของไฟล์ predictions, PHASE, sha ของ ~/evidence), dashboard/capture.mjs, dashboard/vast_shot.mjs, dashboard/backcheck.mjs, dashboard/web_gif.mjs, dashboard/make_video.sh, dashboard/package.json, dashboard/README.md. ทำตาม HW-README.md หัวข้อ ขั้นที่ 4 · 6 · 7. capture: JPEG quality 70 กว้าง 1280 ไม่เกิน 150 KB ชื่อ train_0001.jpg / eval_0001.jpg · ส่งขึ้นเครื่องที่เช่าด้วย scp ทันทีผ่านไฟล์ชั่วคราวแล้ว mv · ลองส่งซ้ำได้ · จับเฉพาะเมื่อ PHASE เป็น train หรือ eval และหยุดเมื่อเปลี่ยนช่วง · เลขภาพต่อเนื่อง. vast_shot: ใช้ storage state จาก path นอก repository (env) ฉีด CSS/JS เบลออีเมล ยอดเงิน API key ก่อนจับ ถ้าหาตำแหน่งเบลอไม่พบให้ไม่บันทึกภาพและแจ้ง error (ปิดไว้ก่อนปลอดภัยกว่า). backcheck: วิดีโอ ≤ 60 วินาที Billing → Instances มีนาฬิกา UTC และ nonce ซ้อนมุมจอ. web_gif: อัดหน้าเว็บเป็น GIF 10 fps กว้าง 960 ≤ 20 วินาที ≤ 3 MB. ห้ามแสดงตัวเลขสมมติ ถ้าไม่มีข้อมูลให้เขียนว่า 'ยังไม่มีข้อมูล'.",
+   "timeout": 2400
+  },
+  {
+   "id": "B13",
+   "title": "รวมระบบและทดสอบ",
+   "size": "M",
+   "depends_on": [
+    "B05",
+    "B06",
+    "B08",
+    "B11",
+    "B12"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "TEST.md",
+   "done": "npm ci · npx tsc --noEmit · npm test · npm run build ใน web/ ผ่าน · test ของ mock-ai และ ai/ ผ่าน · TEST.md บันทึกคำสั่งและผลจริงพร้อมสิ่งที่ยังไม่ได้ทดสอบ",
+   "detail": "อ่านก่อนเขียน: /workspace/hwA/ref/DESIGN.md · /workspace/hwA/ref/REQUIREMENTS.md · /workspace/hwA/ref/HW-README.md (โจทย์กลาง) · /workspace/hwA/ref/PROBLEM.md (โจทย์ข้อ 7). ถ้าขัดกันให้ยึด HW-README.md และ PROBLEM.md. ป้ายเครื่องเขียนตรงตัวว่า hw-74a-NONCE6 (จะถูกแทนค่าภายหลัง). ห้ามใส่ key จริงในไฟล์. ห้ามสร้างผลหรือล็อกปลอม. เขียนได้ทุกไฟล์ที่ระบุในบล็อกนี้ แม้ช่อง output จะมีไฟล์เดียว. แก้รอยต่อระหว่างบล็อกให้ build ผ่าน โดยไม่ลด test ให้ผ่าน. ใน container นี้ไม่มี Docker daemon และ PostgreSQL จึงไม่ต้องเปิด compose ให้เขียนใน TEST.md ว่ายังไม่ได้ทดสอบ (จะทดสอบบนเครื่องจริงต่อ). ตรวจว่า docker-compose.yml, Dockerfile, ชื่อ env, path และพอร์ตตรงกันทุกไฟล์. ห้ามเปิดดู /workspace/hwA/secret. ลบ node_modules และ .next ก่อนจบ.",
+   "timeout": 3600,
+   "exclusive": true
+  }
+ ]
+}
