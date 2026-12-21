@@ -1,0 +1,40 @@
+## CH-3 (rerun)
+ <- reset 
+ <- dispatcher {"paused":true}
+$ playwright-cli goto http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] staff1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_11.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_12.jpg /private
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_16.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_17.jpg /private
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/results
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=result-row]")].map(r=>r.dataset.status+":"+(r.dataset.seq||"-")).slice(0,4).join(" ")
+"QUEUED:- QUEUED:- QUEUED:- QUEUED:-"
+ <- dispatcher {"paused":false}
+$ playwright-cli goto http://127.0.0.1:3430/results
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=result-row]")].sort((a,b)=>a.dataset.seq-b.dataset.seq).map(r=>(r.dataset.urgent=="true"?"U":"
+"U1 U2 U3 U4 N5 U6 U7 U8 U9 N10 U11 U12 N13 N14 N15 N16 N17 N18 N19 N20"
+$ playwright-cli goto http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] admin1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=upstream-row]")].map(r=>[r.dataset.upstream,r.dataset.state,r.dataset.count].join("/")).join("
+"172.18.0.3:8101/up/10 | 172.18.0.4:8201/up/10"

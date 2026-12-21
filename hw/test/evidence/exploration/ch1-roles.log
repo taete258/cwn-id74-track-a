@@ -1,0 +1,161 @@
+## CH-1
+$ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+$ playwright-cli fill [data-testid=login-password] wrong
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('wrong');
+```
+$ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+- Page URL: http://127.0.0.1:3430/login
+- Console: 1 errors, 0 warnings
+```diff
+  - generic [active] [ref=f1e1]:
+    - main [ref=f1e3]:
+      - region "เข้าสู่ระบบ SiteGate" [ref=f1e4]:
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]:
+$ playwright-cli eval location.pathname
+### Result
+"/login"
+### Ran Playwright code
+$ playwright-cli eval document.querySelector('[data-testid=login-error]')?.textContent
+### Result
+"เข้าสู่ระบบไม่สำเร็จ: Invalid username or password"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+$ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+- Page URL: http://127.0.0.1:3430/submit
+$ playwright-cli eval location.pathname
+### Result
+"/submit"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli eval location.pathname+" "+document.title
+### Result
+"/login SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli eval location.pathname
+### Result
+"/login"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] admin1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('admin1');
+```
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+$ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+- Page URL: http://127.0.0.1:3430/telemetry
+$ playwright-cli eval location.pathname
+### Result
+"/telemetry"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli eval location.pathname
+### Result
+"/login"
+### Ran Playwright code
+$ playwright-cli eval fetch('/api/submit',{method:'POST'}).then(r=>r.status)
+### Result
+403
+### Ran Playwright code
+```js
+$ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] reviewer1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('reviewer1');
+```
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+$ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+- Page URL: http://127.0.0.1:3430/results
+$ playwright-cli eval location.pathname
+### Result
+"/results"
+### Ran Playwright code
+$ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+- Page URL: http://127.0.0.1:3430/login
+$ playwright-cli eval location.pathname
+### Result
+"/login"
+### Ran Playwright code

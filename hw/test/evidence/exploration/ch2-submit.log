@@ -1,0 +1,91 @@
+## CH-2
+$ playwright-cli goto http://127.0.0.1:3430/login
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli fill [data-testid=login-username] staff1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent
+"Batch must contain 1 to 30 images"
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_03.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_04.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_05.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_06.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_07.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_08.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_09.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_10.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_11.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_12.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_13.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_14.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_15.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_16.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_17.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_18.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_19.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_20.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_21.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_22.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_23.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_24.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_25.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_26.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_27.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_28.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_29.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_30.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_31.jpg
+$ playwright-cli goto http://127.0.0.1:3430/submit
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-files]
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_03.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_04.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_05.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_06.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_07.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_08.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_09.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_10.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_11.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_12.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_13.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_14.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_15.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_16.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_17.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_18.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_19.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_20.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_21.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_22.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_23.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_24.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_25.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_26.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_27.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_28.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_29.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_30.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_31.jpg
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||location.pathname
+"Batch must contain 1 to 30 images"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-files]
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_03.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_04.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_05.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_06.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_07.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_08.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_09.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_10.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_11.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_12.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_13.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_14.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_15.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_16.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_17.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_18.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_19.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_20.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_21.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_22.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_23.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_24.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_25.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_26.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_27.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_28.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_29.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_30.jpg
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||location.pathname
+"/submit"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-files]
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/big.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||location.pathname
+"Invalid image 'big.jpg': only JPG or PNG up to 5 MB is allowed"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-files]
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/note.txt /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||location.pathname
+"Invalid image 'note.txt': only JPG or PNG up to 5 MB is allowed"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli click [data-testid=submit-files]
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_03.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_04.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_05.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_06.jpg
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli click [data-testid=submit-send]
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||location.pathname
+"Urgent batch must contain 1 to 5 images"
+$ playwright-cli goto http://127.0.0.1:3430/results
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: SiteGate · ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์
+$ playwright-cli eval document.querySelectorAll("[data-testid=result-row]").length
+30

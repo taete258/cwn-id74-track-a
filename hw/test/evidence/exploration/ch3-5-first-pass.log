@@ -1,0 +1,70 @@
+## CH-3
+$ playwright-cli goto http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] staff1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_01.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_02.jpg /private
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/p5_nh1_nm0_nv0.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/p5_nh0_nm
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_13.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/ok_14.jpg /private
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/results
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=result-row]")].sort((a,b)=>a.dataset.seq-b.dataset.seq).map(r=>(r.dataset.urgent=="true"?"U":"
+"N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 N13 N14 N15 N16 N17 N18 N19 N20 N21 N22 N23 N24 N25 N26 N27 N28 N29 N30 N31 N32 N33 N34 N35 N36 N37 N38 N39 N40 U41 U42 U43 U44 U45 U46 U47 U48 U49 U50"
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=result-row]")].slice(0,5).map(r=>[r.dataset.item,r.dataset.status,r.dataset.attempts,r.dataset
+"ok_17.jpg/OK/1/172.18.0.4:8201/3887f47d | ok_16.jpg/OK/1/172.18.0.4:8201/a6c2df46 | ok_15.jpg/OK/1/172.18.0.3:8101/3233eaab | ok_14.jpg/OK/1/172.18.0.3:8101/9af7548b | ok_13.jpg/OK/1/172.18.0.4:8201/5370c2d3"
+$ playwright-cli goto http://127.0.0.1:3430/submit
+$ playwright-cli click [data-testid=submit-files]
+$ playwright-cli upload /private/tmp/claude-502/s/104937497351/scratchpad/fxA/x_fail2.jpg /private/tmp/claude-502/s/104937497351/scratchpad/fxA/y_poison.jpg /pr
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval document.querySelector('[data-testid=submit-error]')?.textContent||'accepted'
+"accepted"
+$ playwright-cli goto http://127.0.0.1:3430/results
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=result-row]")].slice(0,3).map(r=>[r.dataset.item,r.dataset.status,r.dataset.attempts].join("/"
+"p0_nh0_nm0_nv0.jpg/INVALID/1 | y_poison.jpg/ERROR/3 | x_fail2.jpg/OK/3"
+## CH-4
+$ playwright-cli goto http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] reviewer1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+$ playwright-cli goto http://127.0.0.1:3430/results
+$ playwright-cli eval document.querySelectorAll("[data-testid=override-open]").length
+52
+$ playwright-cli click [data-testid=override-open] >> nth=0
+$ playwright-cli fill [data-testid=override-reason] ตรวจแล้วผ
+$ playwright-cli click [data-testid=override-submit]
+$ playwright-cli eval document.querySelector('[data-testid=override-error]')?.textContent
+"Reason must be at least 10 characters"
+$ playwright-cli fill [data-testid=override-reason] ตรวจแล้วผิ
+$ playwright-cli select [data-testid=override-status] ALERT
+$ playwright-cli click [data-testid=override-submit]
+$ playwright-cli eval (r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus].join("/"))(document.querySelector("[data-testid=result-row]"))
+"p0_nh0_nm0_nv0.jpg/ALERT/INVALID"
+$ playwright-cli goto http://127.0.0.1:3430/report
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=report-row]")].map(r=>JSON.stringify(r.dataset)).join(" ")
+"{\"testid\":\"report-row\",\"unit\":\"U1\",\"okRate\":\"94.2\",\"alert\":\"none\",\"total\":\"53\",\"nOk\":\"49\",\"nWarn\":\"1\",\"nAlert\":\"2\",\"nInvalid\":\"0\",\"nError\":\"1\"} {\"testid\":\"report-row\",\"unit\":\"U2\",\"okRate\":\"NA\",\"alert\":\"none\",\"total\":\"0\",\"nOk\":\"0\",\"nWarn\":\"0\",\"nAlert\":\"0\",\"nInvalid\":\"0\",\"nError\":\"0\"}"
+$ playwright-cli eval document.querySelector('[data-testid=report-date]').value
+"2026-12-21"
+## CH-5
+$ playwright-cli goto http://127.0.0.1:3430/login
+$ playwright-cli fill [data-testid=login-username] admin1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+$ playwright-cli goto http://127.0.0.1:3430/telemetry
+$ playwright-cli eval [...document.querySelectorAll("[data-testid=upstream-row]")].map(r=>[r.dataset.upstream,r.dataset.state,r.dataset.count].join("/")).join("
+"172.18.0.3:8101/up/26 | 172.18.0.4:8201/down/26 pending=0"

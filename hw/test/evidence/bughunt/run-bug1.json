@@ -1,0 +1,3163 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ratchanonpheungta/.nvm/versions/node/v24.24.0/bin/node",
+      "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs",
+        "snapshotDir": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 1100,
+            "height": 700
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1100,
+              "height": 700
+            }
+          },
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/bughunt/run-bug1.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 p5_nh0_nm0_nv0.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:32.151Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R1-1-p5-nh0-nm0-nv0-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-9c8903a96b7222e2d329",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 p5_nh1_nm0_nv0.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5012,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:37.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R1-2-p5-nh1-nm0-nv0-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-d41532b669c42b6a11f8",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 p5_nh2_nm0_nv0.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5011,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:42.320Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R1-3-p5-nh2-nm0-nv0-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-6b8abc0b161eca2c8acb",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 p5_nh0_nm0_nv0.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:47.333Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R2-1-p5-nh0-nm0-nv0-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-95ee01b07418aaae12d9",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 p5_nh0_nm1_nv0.jpg → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:52.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R2-2-p5-nh0-nm1-nv0-jpg-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-b073ab3dc1813baacbf9",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 p5_nh0_nm2_nv0.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4997,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:56:57.334Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R2-3-p5-nh0-nm2-nv0-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-a5ece14f0904f7989e9d",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-4 p5_nh0_nm3_nv0.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4999,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:02.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R2-4-p5-nh0-nm3-nv0-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-7ea0125bd06e0a9964ea",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 p4_nh0_nm0_nv1.jpg → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:07.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R3-1-p4-nh0-nm0-nv1-jpg-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-a0fd13116da71d6973ef",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 p4_nh0_nm0_nv2.jpg → WARN",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4983,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28",
+                    "location": {
+                      "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": "  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:12.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R3-2-p4-nh0-nm0-nv2-jpg-→-WARN/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R3-2-p4-nh0-nm0-nv2-jpg-→-WARN/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-37911a4da22c4302c1e7",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 p4_nh0_nm0_nv3.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5024,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:17.453Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R3-3-p4-nh0-nm0-nv3-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-7462cf6e4526568a134a",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 p0_nh0_nm0_nv0.jpg → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5019,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:22.551Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-1-p0-nh0-nm0-nv0-jpg-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e013de1d9a7f6243e8a4",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 p1_nh0_nm0_nv0.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4991,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:27.571Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-2-p1-nh0-nm0-nv0-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-3f5343a1232f16f676a5",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 p2_nh0_nm0_nv0.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5000,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:32.563Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-3-p2-nh0-nm0-nv0-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-137226ec178215d730d3",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-4 p15_nh0_nm0_nv0.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:37.564Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-4-p15-nh0-nm0-nv0-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-a5fcd4e0b7ad2474988e",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-5 p16_nh0_nm0_nv0.jpg → INVALID",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4970,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28",
+                    "location": {
+                      "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": "  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n\n  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:42.567Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-5-p16-nh0-nm0-nv0-jpg-→-INVALID/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-5-p16-nh0-nm0-nv0-jpg-→-INVALID/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-ec639f3b9290095548dc",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-6 p17_nh0_nm0_nv0.jpg → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5025,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:47.675Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-R4-6-p17-nh0-nm0-nv0-jpg-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-69befe6d313315070f16",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 p16_nh1_nm0_nv0.jpg → INVALID",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4967,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28",
+                    "location": {
+                      "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": "  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:52.769Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-PRI-1-p16-nh1-nm0-nv0-jpg-→-INVALID/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-PRI-1-p16-nh1-nm0-nv0-jpg-→-INVALID/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-f5e4b4b5a3645c21a362",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-1 gate.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:57:57.889Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-MOCK-1-gate-jpg-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-6adad97e918801653cbf",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 p5_nh0_nm1_nv3.jpg → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4993,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:02.987Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-PRI-2-p5-nh0-nm1-nv3-jpg-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e778a140d557a7378dba",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-2 p6_nh0_nm1_nv3_a.jpg → WARN",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4982,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28",
+                    "location": {
+                      "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": "  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  31 |     const rows = await waitFinal(page, 1);\n  32 |     expect(rows[0].item).toBe(file);\n> 33 |     expect(rows[0].status).toBe(expected);\n     |                            ^\n  34 |     await page.locator('[data-testid=result-row]').first().scrollIntoViewIfNeeded();\n  35 |   });\n  36 | }\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:07.981Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-MOCK-2-p6-nh0-nm1-nv3-a-jpg-→-WARN/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/01-rules-TC-MOCK-2-p6-nh0-nm1-nv3-a-jpg-→-WARN/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/01-rules.spec.ts",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-3f028fb5576f0e863e53",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "02-common.spec.ts",
+      "file": "02-common.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G1-1 empty batch → rejected, 0 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:13.106Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G1-1-empty-batch-→-rejected-0-rows/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-fd4e22e2b7627e606374",
+          "file": "02-common.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 1 then 2 files → accepted, 3 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:17.116Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G1-2-1-then-2-files-→-accepted-3-rows/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-60cc898da200d43947f0",
+          "file": "02-common.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-3 29 then 30 files → accepted, 59 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:22.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G1-3-29-then-30-files-→-accepted-59-rows/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-c47457de66c2482b97cc",
+          "file": "02-common.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-4 31 files → rejected, 0 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:28.242Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G1-4-31-files-→-rejected-0-rows/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-65a82e7aef31262a076f",
+          "file": "02-common.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 p5_nh0_nm0_nv0_big.jpg 5242879 bytes → accepted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:32.161Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-1-p5-nh0-n-dd3da-pg-5242879-bytes-→-accepted/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-dcdb1152026f19a5a309",
+          "file": "02-common.spec.ts",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-2 p5_nh0_nm0_nv0_max.jpg 5242880 bytes → accepted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:37.336Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-2-p5-nh0-n-b60aa-pg-5242880-bytes-→-accepted/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-692cecf5b22f1eeef158",
+          "file": "02-common.spec.ts",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-5 p5_nh0_nm0_nv0_max.png 5242880 bytes → accepted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:42.495Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-5-p5-nh0-n-2cdd1-ng-5242880-bytes-→-accepted/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-4bd70ce5efac59f65acd",
+          "file": "02-common.spec.ts",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-3 p5_nh0_nm0_nv0_over.jpg (5242881 bytes) + 1 normal → whole batch rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:47.609Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-3-p5-nh0-n-6a5e6-rmal-→-whole-batch-rejected/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-93fa8c89502e5c200142",
+          "file": "02-common.spec.ts",
+          "line": 61,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-4 note.txt (242 bytes) + 1 normal → whole batch rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3954,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:51.715Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-4-note-txt-f40fe-rmal-→-whole-batch-rejected/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-6f3dbaf9c2fa63d1bed2",
+          "file": "02-common.spec.ts",
+          "line": 61,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-6 p5_nh0_nm0_nv0_over.png (5242881 bytes) + 1 normal → whole batch rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4086,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:55.670Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G2-6-p5-nh0-n-da9a3-rmal-→-whole-batch-rejected/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-447803b1ee9255941ba8",
+          "file": "02-common.spec.ts",
+          "line": 61,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-1 urgent 4 → accepted, data-urgent=true",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:58:59.758Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G3-1-urgent-4-→-accepted-data-urgent-true/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-88cb6e0f742ea5a2a9dd",
+          "file": "02-common.spec.ts",
+          "line": 69,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-2 urgent 5 → accepted, data-urgent=true",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:04.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G3-2-urgent-5-→-accepted-data-urgent-true/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-e44bf8955fd8ce22fc94",
+          "file": "02-common.spec.ts",
+          "line": 69,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-3 urgent 6 → rejected, 0 rows",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3956,
+                  "error": {
+                    "message": "Error: HTTP 201 must be a rejection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: HTTP 201 must be a rejection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at expectRejected (/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts:13:67)\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts:78:3",
+                    "location": {
+                      "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts",
+                      "column": 67,
+                      "line": 13
+                    },
+                    "snippet": "  11 | async function expectRejected(page: Page, files: FileSpec[], urgent = false, rowsBefore = 0) {\n  12 |   const r = await submit(page, files, urgent);\n> 13 |   if (r) expect(r.ok(), `HTTP ${r.status()} must be a rejection`).toBe(false);\n     |                                                                   ^\n  14 |   await expect(page.getByTestId('submit-error')).toBeVisible();\n  15 |   await expect(page.getByTestId('submit-error')).not.toBeEmpty();\n  16 |   expect((await readRows(page)).length, 'no row saved from the rejected batch').toBe(rowsBefore);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts",
+                        "column": 67,
+                        "line": 13
+                      },
+                      "message": "Error: HTTP 201 must be a rejection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  11 | async function expectRejected(page: Page, files: FileSpec[], urgent = false, rowsBefore = 0) {\n  12 |   const r = await submit(page, files, urgent);\n> 13 |   if (r) expect(r.ok(), `HTTP ${r.status()} must be a rejection`).toBe(false);\n     |                                                                   ^\n  14 |   await expect(page.getByTestId('submit-error')).toBeVisible();\n  15 |   await expect(page.getByTestId('submit-error')).not.toBeEmpty();\n  16 |   expect((await readRows(page)).length, 'no row saved from the rejected batch').toBe(rowsBefore);\n    at expectRejected (/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts:13:67)\n    at /Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts:78:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:09.771Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G3-3-urgent-6-→-rejected-0-rows/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G3-3-urgent-6-→-rejected-0-rows/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/specs/02-common.spec.ts",
+                    "column": 67,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-a978c43c7cd8423ffaf3",
+          "file": "02-common.spec.ts",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-1 normal 10 + urgent 5+5 while paused → UUUUNUUUUNUUNNNNNNNN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5266,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:13.873Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G4-1-normal-1-b5e41-used-→-UUUUNUUUUNUUNNNNNNNN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-63e4c5043e963913156d",
+          "file": "02-common.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 urgent 5+5 only while paused → seq 1-10 urgent in received order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:19.206Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G4-2-urgent-5-e536e-10-urgent-in-received-order/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-18989f7bdfe39393497c",
+          "file": "02-common.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 case_fail2.jpg → OK after 3 attempts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5978,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:24.310Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G5-1-case-fail2-jpg-→-OK-after-3-attempts/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-69cd946615a961211bd0",
+          "file": "02-common.spec.ts",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 case_poison.jpg + 2 normal → ERROR/3, others OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6055,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:30.289Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G5-2-case-poi-ff095--normal-→-ERROR-3-others-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-6bdcb8e052cd9ded1191",
+          "file": "02-common.spec.ts",
+          "line": 122,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 paused, 199 normal queued → all accepted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4392,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:36.345Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G6-1-paused-199-normal-queued-→-all-accepted/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-3ca9721b3d21d75c0dc1",
+          "file": "02-common.spec.ts",
+          "line": 138,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 199 queued + 1 → accepted (200)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4496,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:40.739Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G6-2-199-queued-1-→-accepted-200-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-0f80a26c17c13dba037b",
+          "file": "02-common.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 200 queued + 1 → 429 Retry-After 60",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:45.236Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G6-3-200-queued-1-→-429-Retry-After-60/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-9e5f7ef85b267b008c34",
+          "file": "02-common.spec.ts",
+          "line": 147,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-4 200 queued + 9 → 429 Retry-After 120",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:49.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G6-4-200-queued-9-→-429-Retry-After-120/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-4c9eb2ea9ce3252ad0ae",
+          "file": "02-common.spec.ts",
+          "line": 147,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-5 200 queued + urgent 5 → accepted (urgent not counted)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:54.210Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G6-5-200-queu-6edd5-ccepted-urgent-not-counted-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f980d1cf8b329ff804e3",
+          "file": "02-common.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 reason 9 chars → rejected, status unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5167,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:59:58.731Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G8-1-reason-9-chars-→-rejected-status-unchanged/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-2b405731b05da89d9921",
+          "file": "02-common.spec.ts",
+          "line": 166,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-2 reason 10 chars → accepted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:03.899Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G8-2-reason-10-chars-→-accepted/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-d9e39bfa42d5888fcedc",
+          "file": "02-common.spec.ts",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-3 reason 11 chars, then override again → original kept, 2 history rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:09.102Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G8-3-reason-1-bff7e-riginal-kept-2-history-rows/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-ec2cfbfc3025a5d3fee4",
+          "file": "02-common.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-4 9 chars + 5 trailing spaces → rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5175,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:15.624Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G8-4-9-chars-5-trailing-spaces-→-rejected/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-ac3425ed563346d1ede1",
+          "file": "02-common.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-5 staff1 override API → 403, no override button",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:20.800Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G8-5-staff1-o-d977e-PI-→-403-no-override-button/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-531b507810e65db11829",
+          "file": "02-common.spec.ts",
+          "line": 195,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 INVALID 2 → NA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5080,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:26.983Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G9-1-INVALID-2-→-NA/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-c3230642164723efcc4d",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-2 OK 9 + WARN 1 + INVALID 3 → 90.0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:32.064Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G9-2-OK-9-WARN-1-INVALID-3-→-90-0/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-53cf1fc7249427be3e9e",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-4 OK 1 + WARN 15 → 6.3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:37.154Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G9-4-OK-1-WARN-15-→-6-3/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-94eff6246116f124de80",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-1 OK 62 + WARN 7 → 89.9 red",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:42.249Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G10-1-OK-62-WARN-7-→-89-9-red/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f6074a222b6afab703bd",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-2 OK 9 + WARN 1 → 90.0 none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:48.555Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G10-2-OK-9-WARN-1-→-90-0-none/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-03caf2255ff5e8e9e773",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-3 OK 64 + WARN 7 → 90.1 none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:53.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G10-3-OK-64-WARN-7-→-90-1-none/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-1c31b6b06b2e31348903",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-3 OK 9 + WARN 1, override 1 OK → ALERT → 80.0 red",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:00:59.930Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G9-3-OK-9-WAR-62261-ide-1-OK-→-ALERT-→-80-0-red/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-6f359780aef46b22f5ea",
+          "file": "02-common.spec.ts",
+          "line": 220,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-5 staff1 OK 2 · staff2 WARN 1 → units not mixed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:05.135Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G9-5-staff1-O-227e4-f2-WARN-1-→-units-not-mixed/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-3b8b5673e39a631b2ab0",
+          "file": "02-common.spec.ts",
+          "line": 227,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 CSV header and numbers match report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:11.465Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G11-1-CSV-header-and-numbers-match-report-row/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-b7f472098d5e2bfe7f6b",
+          "file": "02-common.spec.ts",
+          "line": 236,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 staff2 does not see U1 items",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5056,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:17.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G12-1-staff2-does-not-see-U1-items/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-e2678ba15f34e6c8f8d4",
+          "file": "02-common.spec.ts",
+          "line": 250,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 admin1 submit and override APIs → 403",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:22.854Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G12-2-admin1-submit-and-override-APIs-→-403/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-747aa0a7311b61e8a3af",
+          "file": "02-common.spec.ts",
+          "line": 256,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 staff1 opens /telemetry → /login or 403",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:29.100Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G12-3-staff1-opens-telemetry-→-login-or-403/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-bf8cd35ee07d52204639",
+          "file": "02-common.spec.ts",
+          "line": 264,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-4 landing page per role",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:32.948Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/02-common-TC-G12-4-landing-page-per-role/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-b5e476671ebc18c556ed",
+          "file": "02-common.spec.ts",
+          "line": 269,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-system.spec.ts",
+      "file": "03-system.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-AUTH-1 wrong password → stays on /login with error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:37.019Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-AUTH-1-wrong--fcbb6-→-stays-on-login-with-error/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-95d1118d7ca45752066f",
+          "file": "03-system.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-2 logout → /results sends back to /login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3902,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:40.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-AUTH-2-logout-→-results-sends-back-to-login/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-da07762af23fa0190848",
+          "file": "03-system.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-1 30 items final within 60 s on 2 upstreams",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:44.780Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-1-30-items-final-within-60-s-on-2-upstreams/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-33a76847b477a332ca4d",
+          "file": "03-system.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-2 stop mock-ai-1, wait 10 s, 20 items → no ERROR",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:01:51.040Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-2-stop-mo-f105c-it-10-s-20-items-→-no-ERROR/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-206e6153c6760fc69d2c",
+          "file": "03-system.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-3 300 items → one page, newest first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:02:21.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-3-300-items-→-one-page-newest-first/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-a253baa71d3e4c335d60",
+          "file": "03-system.spec.ts",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-4 stopped mock-ai-1 shows down, other up, pending back to 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 56983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:02:36.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-4-stopped-b6bbc--other-up-pending-back-to-0/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-1d5c3c6823026d877c07",
+          "file": "03-system.spec.ts",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-5 /api/health ok and build-stamp on every page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5294,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:33.862Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-5-api-hea-ff8c0-d-build-stamp-on-every-page/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-7b580fd343fe9e4a11fb",
+          "file": "03-system.spec.ts",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-6 test API without X-Test-Key → refused, data kept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:39.158Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-6-test-AP-1ab05-est-Key-→-refused-data-kept/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-6f7d4e4970807ec50648",
+          "file": "03-system.spec.ts",
+          "line": 124,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-7 NGINX without key / wrong key → 401, not forwarded",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:44.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-7-NGINX-w-89ed8-ong-key-→-401-not-forwarded/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-dfd78a1518d217d8a2c5",
+          "file": "03-system.spec.ts",
+          "line": 134,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-8 items survive restart of web and db",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:49.362Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-SYS-8-items-survive-restart-of-web-and-db/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-22761506bb8aa3922c7d",
+          "file": "03-system.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "TC-FLT-1 action-only filter → ALERT then WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5042,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:54.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-FLT-1-action-only-filter-→-ALERT-then-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-65d8f60a3d626e63c2ed",
+          "file": "03-system.spec.ts",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "TC-MODEL-1 model-card hashes and 82 hidden predictions per model",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T11:03:59.840Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/ratchanonpheungta/works/homework-ai-vibecode/final-homework/cwn-id74-track-a/hw/test/e2e/test-results/03-system-TC-MODEL-1-model-cd7ac-idden-predictions-per-model/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-8008fd25d7e110a18bea",
+          "file": "03-system.spec.ts",
+          "line": 166,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T10:56:32.007Z",
+    "duration": 452753.463,
+    "expected": 67,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
